@@ -2,7 +2,7 @@
 
 A complete lossy image codec for $256 \times 256$ greyscale images, built for the Cambridge SF2 image-processing competition. Every image must fit in **40,960 bits (5 kB) including the header** — a compression ratio of **12.8** — and entries are judged on subjective visual quality, with RMS error as the tie-breaker.
 
-**Result: 2nd place on RMS error, 3rd on visual quality.**
+**Result: 2nd place on RMS error and visual quality.**
 
 The central idea is to commit to neither transform: every image is coded by *both* a lapped biorthogonal transform and a 4-level wavelet, and the better reconstruction is kept for the cost of a single header bit. Around that sits a dead-zone quantiser, a decoupled float DC layer, a per-image high-frequency cut-off that costs no header bits at all, a Huffman codebook baked offline from 117 training images, and a three-level rate search that fills the budget to within 0–40 bits without ever exceeding it.
 
@@ -239,7 +239,7 @@ All three test images fill the budget to within $40$ bits of the limit of $40,96
 
 The bridge image selects DWT despite the structural experiments of Section 15 marginally favouring LBT: the float DC layer is a larger gain for the dedicated low-frequency subband of the DWT, which reverses the narrow LBT lead.
 
-On the unseen competition image the two-level search filled the budget exactly, at $40,923$ variable-length code bits plus the $37$-bit header. The entry placed **2nd on RMS error** and **3rd on visual quality**, confirming that the design generalises and is not over-fitted to the three known images.
+On the unseen competition image the two-level search filled the budget exactly, at $40,923$ variable-length code bits plus the $37$-bit header. The entry placed **2nd on RMS error** and **visual quality**, confirming that the design generalises and is not over-fitted to the three known images.
 
 ## 17. Code map
 
