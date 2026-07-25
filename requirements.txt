@@ -1,0 +1,4 @@
+numpy
+matplotlib
+notebook
+git+https://github.com/sigproc/cued_sf2_lab.git
