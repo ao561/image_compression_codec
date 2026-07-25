@@ -15,6 +15,8 @@ The central idea is to commit to neither transform: every image is coded by *bot
 
 *Python · NumPy · lapped DCT · wavelets · Huffman coding · k-means*
 
+📄 **[Full report](docs/Image%20Processing%20Report.pdf)** — rate–distortion curves, the parameter sweeps behind every design choice, and reconstructed-image comparisons.
+
 ### Running it
 
 ```bash
