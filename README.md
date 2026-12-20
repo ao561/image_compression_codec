@@ -1,4 +1,4 @@
-# Lossy Image Codec — 12.8× compression at 5 kB/image
+# Lossy Image Codec - 12.8× compression at 5 kB/image
 
 A complete lossy image codec for $256 \times 256$ greyscale images, built for the Cambridge SF2 image-processing competition. Every image must fit in **40,960 bits (5 kB) including the header** — a compression ratio of **12.8** — and entries are judged on subjective visual quality, with RMS error as the tie-breaker.
 
