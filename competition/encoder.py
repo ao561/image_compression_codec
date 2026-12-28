@@ -42,13 +42,12 @@ from .common import (
 )
 from .decoder import decode
 
-# brentq search bracket for the quantiser scaling parameter, and a safety margin
-# (bits) left below the budget to absorb fixed-point rounding of qstep.
+# Binary search bracket for the quantiser scaling parameter.
 Q_LO, Q_HI = 1.0, 1000.0
 
 
 def header_bits(header: HeaderType) -> int:
-    """scheme 1 + table_id 3 + qstep 16 + global_dc 16 = 36 bits."""
+    """scheme 1 + table_id 4 + qstep 16 + global_dc 16 = 37 bits."""
     return HEADER_TOTAL_BITS
 
 
@@ -194,7 +193,7 @@ def _run_outer_search(
                     }
 
         if best_this_round is not None:
-            # This virtual budget fits — keep best RMS result from this round
+            # This virtual budget fits: keep best RMS result from this round
             if best_this_round["rms"] < best_rms:
                 best_rms = best_this_round["rms"]
                 best_actual_bits = best_this_round["bits"]

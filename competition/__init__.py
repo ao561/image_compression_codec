@@ -6,7 +6,7 @@ from competition.encoder import encode, header_bits
 if __name__ == "__main__":
     # For convenience only; you can put what you like here, it will not be executed in the
     # competition.
-    # See `competition/README.md` for more information.
+    # Needs the course runner: https://github.com/sigproc-classrooms/sf2_competition_action
     from cued_sf2_lab import competition_runner
 
     competition_runner.main(__name__, imgs=["lighthouse", "bridge"])

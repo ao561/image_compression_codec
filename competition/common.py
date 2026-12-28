@@ -452,8 +452,10 @@ def dwt_decode(vlc, scale, global_dc, W, H, table):
 
 # --------------------------------------------------------------------------- #
 #  Pre-baked Huffman tables (fixed shared codebook; see module docstring)
-#  Generated offline by Huffman_table_generator.py.
-#  Ids 0-3: LBT/DCT,  Ids 4-7: DWT.
+#  Generated offline from 117 training images (script not in this repository).
+#  Ids 0-7: LBT/DCT,  Ids 8-15: DWT.
+#  Known issue: ids 8, 9, 12, 13, 14 and 15 have no code for symbol 240 (a run
+#  of 16 zeros), so it is counted as 0 bits. See "Known issue" in README.md.
 # --------------------------------------------------------------------------- #
 
 PREBAKED_TABLES = {
