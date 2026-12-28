@@ -21,16 +21,20 @@ A complete lossy codec for 256 × 256 greyscale images, built for the Cambridge 
 ## How it works
 
 ```mermaid
-flowchart LR
-    X[Image] --> L[LBT]
-    X --> D[4-level DWT]
-    L --> B[Shared back end]
-    D --> B
-    B --> S{Lower RMS?}
-    S --> O[Bitstream + 37-bit header]
+flowchart TB
+    subgraph ENC["Encoder"]
+        direction LR
+        X["Image"] --> L["LBT"] --> BL["Back end and rate search"] --> S{"Keep the lower RMS"}
+        X --> D["4-level DWT"] --> BD["Back end and rate search"] --> S
+    end
+    ENC --> F["Huffman codes and 37-bit header"] --> DEC
+    subgraph DEC["Decoder"]
+        direction LR
+        T["Look up Huffman table"] --> DC["Decode DC layer"] --> AC["Decode and dequantise AC"] --> M["Re-insert DC"] --> I["Inverse LBT or DWT"] --> Z["Decoded image"]
+    end
 ```
 
-Each transform feeds the same back end:
+The encoder runs both transforms through the same back end:
 
 1. **Transform.** The LBT is a pre-filter across block boundaries followed by an 8 × 8 DCT, which suppresses the blocking a plain DCT shows at low bitrates. The DWT is a 4-level LeGall 5/3 tree.
 2. **DC layer.** The 16 × 16 field of block DC values is coded separately from the AC coefficients, using its own 2-D DCT and Huffman stage. This helps the DWT most, because its low-frequency subband holds all of its low-frequency content.
@@ -39,7 +43,7 @@ Each transform feeds the same back end:
 5. **Entropy coding.** Coefficients are grouped into 16 × 16 blocks, scanned diagonally, then run-length and Huffman coded in the style of baseline JPEG. All 16 tables are tried and the cheapest is used.
 6. **Rate control.** An inner binary search finds the quantiser step. An outer search adjusts a virtual bit budget so that the real coded size lands just under the limit.
 
-The decoder is a single deterministic pass that reverses these steps.
+The decoder is a single deterministic pass. The header tells it which Huffman table and inverse transform to use, so it does no searching.
 
 ### Header
 
